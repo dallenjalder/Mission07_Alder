@@ -1,3 +1,4 @@
+@* The model is a new empty Movie object passed from MoviesController.Add() *@
 @model Mission07_Alder.Models.Movie
 
 @{
@@ -7,12 +8,14 @@
 <h1>Add a Movie</h1>
 
 <form asp-action="Add" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
     <div class="mb-3">
-        <label asp-for="Category" class="form-label"></label>
-        <input asp-for="Category" class="form-control" />
-        <span asp-validation-for="Category" class="text-danger"></span>
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        @* asp-items binds the <select> options to ViewBag.Categories (loaded in controller) *@
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+            <option value="">-- Select Category --</option>
+        </select>
     </div>
 
     <div class="mb-3">
@@ -30,21 +33,25 @@
     <div class="mb-3">
         <label asp-for="Director" class="form-label"></label>
         <input asp-for="Director" class="form-control" />
-        <span asp-validation-for="Director" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Rating" class="form-label"></label>
         <select asp-for="Rating" class="form-select">
-            <option value="">Select a rating</option>
+            <option value="">-- Select Rating --</option>
             <option value="G">G</option>
             <option value="PG">PG</option>
             <option value="PG-13">PG-13</option>
             <option value="R">R</option>
+            <option value="NR">NR</option>
+            <option value="TV-14">TV-14</option>
+            <option value="TV-PG">TV-PG</option>
+            <option value="TV-MA">TV-MA</option>
+            <option value="TV-G">TV-G</option>
         </select>
-        <span asp-validation-for="Rating" class="text-danger"></span>
     </div>
 
+    @* Required per rubric *@
     <div class="mb-3">
         <label asp-for="Edited" class="form-label"></label>
         <select asp-for="Edited" class="form-select">
@@ -57,7 +64,16 @@
     <div class="mb-3">
         <label asp-for="LentTo" class="form-label"></label>
         <input asp-for="LentTo" class="form-control" />
-        <span asp-validation-for="LentTo" class="text-danger"></span>
+    </div>
+
+    @* Required per rubric -- new in Mission07 *@
+    <div class="mb-3">
+        <label asp-for="CopiedToPlex" class="form-label"></label>
+        <select asp-for="CopiedToPlex" class="form-select">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+        </select>
+        <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -68,4 +84,9 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Add Movie</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back to Collection</a>
 </form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

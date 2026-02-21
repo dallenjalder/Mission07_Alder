@@ -1,0 +1,71 @@
+@* The model is a list of Movie objects passed from MoviesController.Index() *@
+@model IEnumerable<Mission07_Alder.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movie Collection";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Joel Hilton's Movie Collection</h1>
+    <a asp-action="Add" class="btn btn-success">+ Add Movie</a>
+</div>
+
+<p class="text-muted">@Model.Count() movies in collection</p>
+
+@* table-responsive adds a horizontal scrollbar on small screens instead of breaking layout *@
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Director</th>
+                <th>Rating</th>
+                <th>Edited</th>
+                <th>On Plex</th>
+                <th>Lent To</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.Category?.CategoryName</td>
+                    <td>@movie.Title</td>
+                    <td>@movie.Year</td>
+                    <td>@movie.Director</td>
+                    <td>@movie.Rating</td>
+
+                    @* Display bool fields as Yes/No instead of True/False *@
+                    <td>@(movie.Edited ? "Yes" : "No")</td>
+                    <td>@(movie.CopiedToPlex ? "Yes" : "No")</td>
+
+                    <td>@movie.LentTo</td>
+
+                    <td>
+                        @* Edit button links to the Edit action with this movie's ID *@
+                        <a asp-action="Edit"
+                           asp-route-id="@movie.MovieId"
+                           class="btn btn-sm btn-warning me-1">Edit</a>
+
+                        @* Delete is a POST form to prevent accidental deletion via URL.
+                           The confirm() dialog gives the user a chance to cancel. *@
+                        <form asp-action="Delete"
+                              asp-route-id="@movie.MovieId"
+                              method="post"
+                              style="display:inline"
+                              onsubmit="return confirm('Are you sure you want to delete this movie?')">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
