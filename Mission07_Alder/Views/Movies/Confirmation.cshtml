@@ -1,0 +1,11 @@
+@model Mission07_Alder.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Added";
+}
+
+<h1>Movie Added!</h1>
+
+<p><strong>@Model.Title</strong> has been added to the collection.</p>
+
+<a asp-controller="Movies" asp-action="Add" class="btn btn-secondary">Add Another Movie</a>
