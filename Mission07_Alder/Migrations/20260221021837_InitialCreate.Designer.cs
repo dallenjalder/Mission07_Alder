@@ -10,7 +10,7 @@ using Mission07_Alder.Data;
 namespace Mission07_Alder.Migrations
 {
     [DbContext(typeof(MovieCollectionContext))]
-    [Migration("20260212212038_InitialCreate")]
+    [Migration("20260221021837_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -19,18 +19,34 @@ namespace Mission07_Alder.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.3");
 
+            modelBuilder.Entity("Mission07_Alder.Models.Category", b =>
+                {
+                    b.Property<int>("CategoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("CategoryId");
+
+                    b.ToTable("Categories");
+                });
+
             modelBuilder.Entity("Mission07_Alder.Models.Movie", b =>
                 {
                     b.Property<int>("MovieId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("CopiedToPlex")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Director")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("Edited")
@@ -44,7 +60,6 @@ namespace Mission07_Alder.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Rating")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
@@ -56,42 +71,23 @@ namespace Mission07_Alder.Migrations
 
                     b.HasKey("MovieId");
 
-                    b.ToTable("Movies");
+                    b.HasIndex("CategoryId");
 
-                    b.HasData(
-                        new
-                        {
-                            MovieId = 1,
-                            Category = "Action",
-                            Director = "Christopher Nolan",
-                            Edited = false,
-                            Notes = "All-time great",
-                            Rating = "PG-13",
-                            Title = "The Dark Knight",
-                            Year = 2008
-                        },
-                        new
-                        {
-                            MovieId = 2,
-                            Category = "Sci-Fi",
-                            Director = "Christopher Nolan",
-                            Edited = false,
-                            Notes = "Space drama",
-                            Rating = "PG-13",
-                            Title = "Interstellar",
-                            Year = 2014
-                        },
-                        new
-                        {
-                            MovieId = 3,
-                            Category = "Drama",
-                            Director = "Damien Chazelle",
-                            Edited = false,
-                            Notes = "Not my tempo",
-                            Rating = "R",
-                            Title = "Whiplash",
-                            Year = 2014
-                        });
+                    b.ToTable("Movies");
+                });
+
+            modelBuilder.Entity("Mission07_Alder.Models.Movie", b =>
+                {
+                    b.HasOne("Mission07_Alder.Models.Category", "Category")
+                        .WithMany("Movies")
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Mission07_Alder.Models.Category", b =>
+                {
+                    b.Navigation("Movies");
                 });
 #pragma warning restore 612, 618
         }
